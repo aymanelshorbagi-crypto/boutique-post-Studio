@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#C2185B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="استوديو البوتيك" />
+  <title>استوديو بوستات البوتيك | Boutique Post Studio</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #C2185B;
+      --primary-dark: #9C1248;
+      --primary-soft: rgba(194, 24, 91, 0.11);
+      --bg: #FFF5F8;
+      --surface: #FFFFFF;
+      --surface-alt: #FDF0F4;
+      --text: #2A121F;
+      --text-muted: #765265;
+      --border: #F2D5E0;
+      --shadow: 0 8px 24px rgba(194, 24, 91, 0.08);
+      --radius: 18px;
+      --success: #1B8754;
+      --danger: #D32F2F;
+    }
+
+    body.dark {
+      --primary: #F06292;
+      --primary-dark: #EC407A;
+      --primary-soft: rgba(240, 98, 146, 0.16);
+      --bg: #170B13;
+      --surface: #24121E;
+      --surface-alt: #2F1827;
+      --text: #FDF2F7;
+      --text-muted: #C6A4B6;
+      --border: #432337;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #C2185B, #880E4F);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Lalezar', cursive;
+      font-size: 20px;
+      line-height: 1.1;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      font-family: inherit;
+      font-weight: 700;
+      transition: transform 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .install-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-size: 12px;
+      gap: 4px;
+    }
+
+    /* Cards & Sections */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-family: 'Lalezar', cursive;
+      font-size: 19px;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-info {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0 7px;
+    }
+
+    .field-label:first-of-type {
+      margin-top: 2px;
+    }
+
+    /* Chips */
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 24, 91, 0.28);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .discount-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(27, 135, 84, 0.12);
+      border: 1px dashed var(--success);
+      color: var(--success);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .discount-banner.visible {
+      display: flex;
+    }
+
+    /* Platform Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .post-output {
+      min-height: 215px;
+      line-height: 1.75;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    /* Action Buttons */
+    .btn-ai {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #C2185B 0%, #7B1FA2 100%);
+      color: #FFFFFF;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(194, 24, 91, 0.3);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-ai:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ai:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-action {
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Card Studio */
+    .studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ratio-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 440px) {
+      .palette-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .swatch-btn {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    #promoCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      display: block;
+    }
+
+    .btn-download {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Saved Posts */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .saved-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .saved-preview {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .saved-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .saved-btns button {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .saved-btns button.del {
+      color: var(--danger);
+      border-color: rgba(211, 47, 47, 0.35);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 14px 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 12, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: 'Lalezar', cursive;
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .help-note {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #24121E;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      z-index: 120;
+      opacity: 0;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">👗</div>
+        <div>
+          <div class="brand-title">استوديو بوستات البوتيك</div>
+          <div class="brand-sub">بوستات بيعية + كارت جاهز للنشر</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn install-pill" id="installBtn" title="تثبيت التطبيق">📲 ثبّتي</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="تبديل الوضع الليلي">🌙</button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="إعدادات الذكاء الاصطناعي">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 1. Product Inputs -->
+    <section class="card-box">
+      <div class="section-head">
+        <h2 class="section-title">1️⃣ تفاصيل القطعة</h2>
+        <span class="badge-info">املي المتاح فقط</span>
+      </div>
+
+      <span class="field-label">القسم</span>
+      <div class="chips-grid" id="categoryChips">
+        <button type="button" class="chip-btn active" data-cat="ملابس حريمي">👗 ملابس حريمي</button>
+        <button type="button" class="chip-btn" data-cat="بيجامات">🛌 بيجامات</button>
+        <button type="button" class="chip-btn" data-cat="إكسسوارات">💍 إكسسوارات</button>
+        <button type="button" class="chip-btn" data-cat="مكياج">💄 مكياج</button>
+      </div>
+
+      <span class="field-label">هدف البوست</span>
+      <div class="chips-grid" id="goalChips">
+        <button type="button" class="chip-btn active" data-goal="وصل حديثًا">✨ وصل حديثًا</button>
+        <button type="button" class="chip-btn" data-goal="عرض وخصم">🔥 عرض وخصم</button>
+        <button type="button" class="chip-btn" data-goal="كمية محدودة">⏳ كمية محدودة</button>
+        <button type="button" class="chip-btn" data-goal="آخر قطع">⚡ آخر قطع</button>
+        <button type="button" class="chip-btn" data-goal="رأي عميلة" style="grid-column: span 2;">💬 رأي عميلة</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="productName">اسم المنتج *</label>
+          <input type="text" id="productName" placeholder="مثال: طقم بيجامة ستان فيونكة" />
+        </div>
+
+        <div class="input-group">
+          <label for="feature">أهم ميزة أو خامة (اختياري)</label>
+          <input type="text" id="feature" placeholder="مثال: قطن 100% ناعم ومريح في اللبس" />
+        </div>
+      </div>
+
+      <div class="form-grid two-col">
+        <div class="input-group">
+          <label for="price">السعر الحالي (ج.م)</label>
+          <input type="number" id="price" inputmode="numeric" placeholder="مثال: 450" />
+        </div>
+
+        <div class="input-group">
+          <label for="oldPrice">السعر قبل الخصم (اختياري)</label>
+          <input type="number" id="oldPrice" inputmode="numeric" placeholder="مثال: 600" />
+        </div>
+      </div>
+
+      <div class="discount-banner" id="discountBanner">
+        <span>🎉 نسبة الخصم المحسوبة تلقائيًا:</span>
+        <span id="discountText">خصم 0%</span>
+      </div>
+
+      <div class="form-grid two-col">
+        <div class="input-group">
+          <label for="sizes">المقاسات المتاحة</label>
+          <input type="text" id="sizes" placeholder="مثال: M - L - XL - XXL" />
+        </div>
+
+        <div class="input-group">
+          <label for="colors">الألوان المتاحة</label>
+          <input type="text" id="colors" placeholder="مثال: كشمير - أوف وايت - أسود" />
+        </div>
+      </div>
+
+      <div class="form-grid two-col">
+        <div class="input-group">
+          <label for="pageName">اسم الصفحة / البراند</label>
+          <input type="text" id="pageName" placeholder="مثال: Razan Boutique" />
+        </div>
+
+        <div class="input-group">
+          <label for="whatsapp">رقم الواتساب</label>
+          <input type="tel" id="whatsapp" inputmode="tel" placeholder="مثال: 01000000000" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="ctaText">جملة الطلب (CTA)</label>
+          <input type="text" id="ctaText" value="اطلبي دلوقتي" />
+        </div>
+      </div>
+
+      <span class="field-label">مميزات الثقة (اختاري المتاح عندك)</span>
+      <div class="chips-grid" id="trustChips">
+        <button type="button" class="chip-btn active" data-trust="دفع عند الاستلام">💵 دفع عند الاستلام</button>
+        <button type="button" class="chip-btn active" data-trust="شحن لكل المحافظات">🚚 شحن لكل المحافظات</button>
+        <button type="button" class="chip-btn" data-trust="استبدال واسترجاع">🔄 استبدال واسترجاع</button>
+        <button type="button" class="chip-btn" data-trust="جودة مضمونة">✅ جودة مضمونة</button>
+      </div>
+    </section>
+
+    <!-- 2. Post Generator -->
+    <section class="card-box">
+      <div class="section-head">
+        <h2 class="section-title">2️⃣ البوست الجاهز للنشر</h2>
+        <span class="badge-info" id="variationLabel">صياغة #1</span>
+      </div>
+
+      <div class="tabs-bar" id="platformTabs">
+        <button type="button" class="tab-btn active" data-platform="instagram">📸 Instagram</button>
+        <button type="button" class="tab-btn" data-platform="tiktok">🎵 TikTok</button>
+        <button type="button" class="tab-btn" data-platform="facebook">📘 Facebook</button>
+        <button type="button" class="tab-btn" data-platform="whatsapp">💬 WhatsApp</button>
+        <button type="button" class="tab-btn" data-platform="story">📱 Story</button>
+      </div>
+
+      <textarea id="postOutput" class="post-output" aria-label="نص البوست الجاهز"></textarea>
+
+      <button type="button" class="btn-ai" id="aiWriteBtn">
+        <span>✨ اكتبي بالذكاء الاصطناعي</span>
+      </button>
+
+      <div class="actions-row">
+        <button type="button" class="btn-action primary" id="copyBtn">📋 نسخ البوست</button>
+        <button type="button" class="btn-action" id="varyBtn">🔄 صياغة تانية</button>
+        <button type="button" class="btn-action" id="saveBtn">💾 حفظ البوست</button>
+      </div>
+    </section>
+
+    <!-- 3. Designed Promo Card -->
+    <section class="card-box">
+      <div class="section-head">
+        <h2 class="section-title">3️⃣ الكارت المصمم (1080px)</h2>
+        <span class="badge-info" id="cardDimBadge">1080 × 1350</span>
+      </div>
+
+      <div class="studio-controls">
+        <div>
+          <span class="field-label" style="margin-top:0;">مقاس الكارت</span>
+          <div class="ratio-row" id="ratioChips">
+            <button type="button" class="chip-btn active" data-ratio="4:5">4:5 إنستجرام</button>
+            <button type="button" class="chip-btn" data-ratio="9:16">9:16 ستوري/تيك توك</button>
+            <button type="button" class="chip-btn" data-ratio="1:1">1:1 فيسبوك/واتس</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label" style="margin-top:0;">ألوان التصميم</span>
+          <div class="palette-row" id="paletteChips">
+            <button type="button" class="swatch-btn active" data-palette="rose">
+              <span class="swatch-dot" style="background:#C2185B;"></span> روز ناعم
+            </button>
+            <button type="button" class="swatch-btn" data-palette="plum">
+              <span class="swatch-dot" style="background:#4A154B;"></span> برقوقي ملكي
+            </button>
+            <button type="button" class="swatch-btn" data-palette="gold">
+              <span class="swatch-dot" style="background:#181619;"></span> أسود وذهبي
+            </button>
+            <button type="button" class="swatch-btn" data-palette="nude">
+              <span class="swatch-dot" style="background:#C89B7B;"></span> نيود وبيج
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="promoCanvas" width="1080" height="1350"></canvas>
+      </div>
+
+      <button type="button" class="btn-download" id="downloadBtn">
+        <span>⬇️ تحميل الكارت بجودة عالية (PNG)</span>
+      </button>
+    </section>
+
+    <!-- 4. Saved Posts -->
+    <section class="card-box">
+      <div class="section-head">
+        <h2 class="section-title">4️⃣ البوستات المحفوظة</h2>
+        <span class="badge-info" id="savedCountBadge">0 محفوظ</span>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </section>
+  </div>
+
+  <!-- Settings & Install Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙️ إعدادات الذكاء الاصطناعي والتثبيت</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="help-note">
+        <strong>ربط Cloudflare Worker (اختياري):</strong><br />
+        لو عملتي Worker على Cloudflare، حطي الرابط بتاعه هنا عشان زر <b>«اكتبي بالذكاء الاصطناعي»</b> يولد صياغات حية من Gemini بأمان تام بدون كشف مفتاح الـ API.
+      </div>
+
+      <div class="input-group" style="margin-bottom:12px;">
+        <label for="proxyUrlInput">رابط الـ AI Proxy (Cloudflare Worker URL)</label>
+        <input type="url" id="proxyUrlInput" placeholder="https://boutique-ai-proxy.yourname.workers.dev" dir="ltr" />
+      </div>
+
+      <button type="button" class="btn-download" id="saveSettingsBtn" style="margin-top:0; margin-bottom:14px;">
+        💾 حفظ الإعدادات
+      </button>
+
+      <div class="help-note" style="margin-bottom:0;">
+        <strong>📲 طريقة التثبيت على الموبايل:</strong><br />
+        • <b>آيفون (Safari):</b> اضغطي علامة المشاركة <b>(⬆️)</b> في الأسفل ثم اختاري <b>Add to Home Screen</b>.<br />
+        • <b>أندرويد (Chrome):</b> اضغطي زر <b>«📲 ثبّتي»</b> في الأعلى أو من قائمة المتصفح اختاري <b>Install app</b>.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Register Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // State
+    const state = {
+      category: "ملابس حريمي",
+      goal: "وصل حديثًا",
+      platform: "instagram",
+      variation: 0,
+      ratio: "4:5",
+      palette: "rose",
+      manualPalette: false,
+      customHook: "",
+      trust: ["دفع عند الاستلام", "شحن لكل المحافظات"]
+    };
+
+    const CATEGORY_META = {
+      "ملابس حريمي": { emoji: "👗", defaultPalette: "rose", tags: ["#ملابس_حريمي", "#فاشون_مصر", "#ستايل_بنات", "#لبس_حريمي", "#اوتفيت", "#موضة_2026"] },
+      "بيجامات": { emoji: "🛌", defaultPalette: "plum", tags: ["#بيجامات_حريمي", "#بيجامات_بيتي", "#لانجيري_وبيجامات", "#لبس_بيت", "#بيجامة_قطن", "#دلع_نفسك"] },
+      "إكسسوارات": { emoji: "💍", defaultPalette: "gold", tags: ["#اكسسوارات_بنات", "#اكسسوارات_حريمي", "#هاند_ميد", "#اكسسوارات_مصر", "#هدايا_بنات", "#شياكة"] },
+      "مكياج": { emoji: "💄", defaultPalette: "nude", tags: ["#مكياج_بنات", "#ميكب_ارتست", "#منتجات_تجميل", "#عناية_بالبشرة", "#ميكب_مصر", "#جمالك"] }
+    };
+
+    const PALETTES = {
+      rose: {
+        name: "روز ناعم",
+        bgTop: "#FFF0F5",
+        bgBottom: "#F8BBD0",
+        cardBg: "#FFFFFF",
+        primary: "#C2185B",
+        accent: "#880E4F",
+        text: "#2A121F",
+        muted: "#6E4A5D",
+        ctaBg: "#C2185B",
+        ctaText: "#FFFFFF",
+        pillBg: "#FCE4EC"
+      },
+      plum: {
+        name: "برقوقي ملكي",
+        bgTop: "#2B0F26",
+        bgBottom: "#4A154B",
+        cardBg: "#381233",
+        primary: "#F48FB1",
+        accent: "#FFD54F",
+        text: "#FFF5F9",
+        muted: "#E1BEE7",
+        ctaBg: "#F06292",
+        ctaText: "#1D0818",
+        pillBg: "rgba(244, 143, 177, 0.18)"
+      },
+      gold: {
+        name: "أسود وذهبي",
+        bgTop: "#121113",
+        bgBottom: "#26211B",
+        cardBg: "#1C1A1D",
+        primary: "#E5B85C",
+        accent: "#F7DC9C",
+        text: "#FFFFFF",
+        muted: "#D4C7B0",
+        ctaBg: "#E5B85C",
+        ctaText: "#141210",
+        pillBg: "rgba(229, 184, 92, 0.18)"
+      },
+      nude: {
+        name: "نيود وبيج",
+        bgTop: "#FBF5EF",
+        bgBottom: "#EAD7C5",
+        cardBg: "#FFFDFB",
+        primary: "#9C5A3C",
+        accent: "#6D3B24",
+        text: "#2E1C14",
+        muted: "#7A5B4B",
+        ctaBg: "#9C5A3C",
+        ctaText: "#FFFFFF",
+        pillBg: "#F4E6D8"
+      }
+    };
+
+    const HOOK_BANK = {
+      "وصل حديثًا": [
+        "كولكشن جديد خطف القلوب من أول نظرة ✨",
+        "وصلت أخيرًا القطعة اللي الكل بيسأل عليها 💕",
+        "جددي إطلالتك بأشيك قطعة لسه واصلة حالًا 🌸",
+        "شياكة ونعومة تخليكي مميزة في كل وقت ✨"
+      ],
+      "عرض وخصم": [
+        "عرض لفترة محدودة على أشيك قطعة عندنا 🔥",
+        "دلعي نفسك بأقوى خصم قبل ما العرض يخلص 💸",
+        "فرصتك تلحقي السعر ده مش هيتكرر تاني ✨",
+        "خصم حقيقي لفترة قصيرة جدًا — الحقيها 🛍️"
+      ],
+      "كمية محدودة": [
+        "الكمية محدودة جدًا والطلب عليها عالي ⚡",
+        "متوفر عدد بسيط جدًا ومش هيتكرر قريب ⏳",
+        "لو عجبتك متتردديش لأن القطع بتخلص بسرعة 💕",
+        "حجز بأسبقية الطلب — الكمية على وشك النفاد 🔥"
+      ],
+      "آخر قطع": [
+        "آخر قطع متاحة في المخزن حالًا ⚡",
+        "فرصة أخيرة قبل ما المقاسات تخلص تمامًا 🚨",
+        "متبقي قطع معدودة جدًا — الحقي مقاسك دلوقتي ✨",
+        "تصفية آخر القطع المتبقية قبل إغلاق الموديل 💕"
+      ],
+      "رأي عميلة": [
+        "أكتر قطعة عميلاتنا بيشكروا فيها بالاسم 💬",
+        "تجربة عميلاتنا بتتكلم عن جمالها على الطبيعة 💕",
+        "القطعة اللي رجعت اتطلبت تاني من جمالها ✨",
+        "رأي عميلاتنا يأكد إن اختياراتك دايمًا صح 🌸"
+      ]
+    };
+
+    // DOM Elements
+    const $ = (id) => document.getElementById(id);
+    const inputs = {
+      productName: $("productName"),
+      feature: $("feature"),
+      price: $("price"),
+      oldPrice: $("oldPrice"),
+      sizes: $("sizes"),
+      colors: $("colors"),
+      pageName: $("pageName"),
+      whatsapp: $("whatsapp"),
+      ctaText: $("ctaText")
+    };
+
+    // Load remembered values
+    function loadSavedProfile() {
+      const savedPage = localStorage.getItem("bps_pageName");
+      const savedWa = localStorage.getItem("bps_whatsapp");
+      const savedTheme = localStorage.getItem("bps_theme");
+      const savedProxy = localStorage.getItem("bps_proxy_url");
+
+      if (savedPage) inputs.pageName.value = savedPage;
+      if (savedWa) inputs.whatsapp.value = savedWa;
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        $("themeBtn").textContent = "☀️";
+      }
+      if (savedProxy) $("proxyUrlInput").value = savedProxy;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getFormData() {
+      const productName = inputs.productName.value.trim();
+      const feature = inputs.feature.value.trim();
+      const price = parseFloat(inputs.price.value);
+      const oldPrice = parseFloat(inputs.oldPrice.value);
+      const sizes = inputs.sizes.value.trim();
+      const colors = inputs.colors.value.trim();
+      const pageName = inputs.pageName.value.trim();
+      const whatsapp = inputs.whatsapp.value.trim();
+      const ctaText = inputs.ctaText.value.trim() || "اطلبي دلوقتي";
+
+      const hasPrice = !isNaN(price) && price > 0;
+      const hasOldPrice = !isNaN(oldPrice) && oldPrice > 0;
+      const discountPercent = hasPrice && hasOldPrice && oldPrice > price
+        ? Math.round(((oldPrice - price) / oldPrice) * 100)
+        : 0;
+
+      return {
+        category: state.category,
+        goal: state.goal,
+        productName,
+        feature,
+        price: hasPrice ? price : null,
+        oldPrice: hasOldPrice ? oldPrice : null,
+        discountPercent,
+        sizes,
+        colors,
+        pageName,
+        whatsapp,
+        ctaText,
+        trust: [...state.trust]
+      };
+    }
+
+    function getCurrentHook(data) {
+      if (state.customHook) return state.customHook;
+      const list = HOOK_BANK[data.goal] || HOOK_BANK["وصل حديثًا"];
+      return list[state.variation % list.length];
+    }
+
+    function buildSpecsLines(data, bullet = "•") {
+      const lines = [];
+      if (data.feature) lines.push(`${bullet} ${data.feature}`);
+      if (data.sizes) lines.push(`${bullet} المقاسات المتاحة: ${data.sizes}`);
+      if (data.colors) lines.push(`${bullet} الألوان: ${data.colors}`);
+      return lines;
+    }
+
+    function buildPriceLine(data, useAsterisks = false) {
+      if (!data.price) return "";
+      const p = useAsterisks ? `*${data.price} جنيه*` : `${data.price} جنيه`;
+      if (data.oldPrice && data.discountPercent > 0) {
+        return `💰 السعر: ${p} بدل ${data.oldPrice} جنيه (خصم ${data.discountPercent}%)`;
+      }
+      if (data.oldPrice) {
+        return `💰 السعر: ${p} بدل ${data.oldPrice} جنيه`;
+      }
+      return `💰 السعر: ${p}`;
+    }
+
+    function buildUrgencyLine(goal) {
+      const map = {
+        "وصل حديثًا": "✨ الكمية الأولى لسه واصلة — احجزي قطعتك قبل الزحمة.",
+        "عرض وخصم": "🔥 العرض ساري لفترة محدودة جدًا أو حتى نفاذ الكمية.",
+        "كمية محدودة": "⏳ متوفر عدد محدود جدًا — الأولوية للي بتحجز بدري.",
+        "آخر قطع": "⚡ دي آخر قطع متبقية فعلًا ومفيش ريستوك قريب.",
+        "رأي عميلة": "💕 اسألي عن رأي عميلاتنا واطلبي قطعتك بكل ثقة."
+      };
+      return map[goal] || "";
+    }
+
+    function buildHashtags(data) {
+      const catTags = CATEGORY_META[data.category]?.tags || [];
+      const pageTag = data.pageName
+        ? [`#${data.pageName.replace(/\s+/g, "_").replace(/[^\w\u0600-\u06FF_]/g, "")}`]
+        : [];
+      const extra = ["#تسوق_اونلاين", "#بنات_مصر"];
+      return [...pageTag, ...catTags, ...extra].slice(0, 8).join(" ");
+    }
+
+    function generatePostText() {
+      const data = getFormData();
+      const hook = getCurrentHook(data);
+      const nameDisplay = data.productName || `قطعة ${data.category} مميزة`;
+      const specs = buildSpecsLines(data, "•");
+      const priceLine = buildPriceLine(data, false);
+      const urgency = buildUrgencyLine(data.goal);
+      const trustLine = data.trust.length ? data.trust.map(t => `✔️ ${t}`).join(" | ") : "";
+      const waLine = data.whatsapp ? `📲 واتساب: ${data.whatsapp}` : "📩 ابعتيلنا رسالة على الخاص للحجز";
+      const pageSign = data.pageName ? `— ${data.pageName}` : "";
+
+      if (state.platform === "instagram") {
+        const parts = [
+          hook,
+          "",
+          `✨ ${nameDisplay}`,
+          ...specs,
+          priceLine,
+          urgency,
+          trustLine,
+          "",
+          `🛍️ ${data.ctaText}`,
+          waLine,
+          pageSign,
+          "",
+          buildHashtags(data)
+        ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
+        return parts.join("\n").trim();
+      }
+
+      if (state.platform === "tiktok") {
+        const hookClean = hook.replace(/[^\w\s\u0600-\u06FF؟!]/g, "").trim();
+        const priceShort = data.price
+          ? (data.discountPercent > 0 ? `بـ ${data.price} جنيه بس بخصم ${data.discountPercent}%` : `بـ ${data.price} جنيه بس`)
+          : "بسعر مفاجأة";
+        return [
+          "🎬 سكريبت فيديو تيك توك (15 ثانية):",
+          "",
+          `⏱️ (0 - 3 ثواني) هوك على الشاشة:`,
+          `"${hookClean}"`,
+          "",
+          `⏱️ (3 - 8 ثواني) تصوير قريب للتفاصيل:`,
+          `اعرضي ${nameDisplay}${data.feature ? ` ووضحي ${data.feature}` : ""}${data.colors ? ` والألوان (${data.colors})` : ""}.`,
+          "",
+          `⏱️ (8 - 12 ثانية) السعر والعرض:`,
+          `"متاح دلوقتي ${priceShort}${data.sizes ? ` ومقاسات ${data.sizes}` : ""}"`,
+          "",
+          `⏱️ (12 - 15 ثانية) دعوة للطلب (CTA):`,
+          `"${data.ctaText}${data.whatsapp ? ` على واتساب ${data.whatsapp}` : " من اللينك أو الرسايل"}"`,
+          "",
+          "──────────────",
+          "📝 كابشن الفيديو:",
+          `${hook} — ${nameDisplay} 💕`,
+          `${data.ctaText} ${data.whatsapp ? `(${data.whatsapp})` : ""}`,
+          buildHashtags(data)
+        ].join("\n");
+      }
+
+      if (state.platform === "facebook") {
+        const friendPrompts = [
+          "👯‍♀️ منشني لصاحبتك اللي بتحب الاستايل ده وقوليلها تختار لون معاكي!",
+          "💕 منشني لأختك أو صاحبتك اللي دايمًا بتدور على حاجة شيك ومميزة!",
+          "🌸 رأيك إيه في اللون ده؟ منشني لصاحبتك تاخد رأيها!"
+        ];
+        const friendLine = friendPrompts[state.variation % friendPrompts.length];
+        return [
+          hook,
+          "",
+          `لو بتدوري على ${nameDisplay} يجمع بين الشياكة والراحة في نفس الوقت، يبقى القطعة دي معمولة ليكي 💕`,
+          "",
+          ...specs,
+          priceLine,
+          urgency,
+          trustLine ? `\n${trustLine}` : "",
+          "",
+          friendLine,
+          "",
+          `🛍️ ${data.ctaText} عن طريق الرسايل أو الواتساب:`,
+          waLine,
+          pageSign
+        ].filter(Boolean).join("\n");
+      }
+
+      if (state.platform === "whatsapp") {
+        const boldName = data.productName ? `*${data.productName}*` : `*${data.category} جديدة*`;
+        const waSpecs = buildSpecsLines(data, "▪️");
+        const waPrice = buildPriceLine(data, true);
+        return [
+          `${hook}`,
+          "",
+          `✨ ${boldName}`,
+          ...waSpecs,
+          waPrice,
+          data.trust.length ? `✅ ${data.trust.join(" • ")}` : "",
+          "",
+          `👈 *${data.ctaText}*${data.whatsapp ? ` على رقم: ${data.whatsapp}` : " بالرد على الرسالة دي"}`,
+          data.pageName ? `🌸 *${data.pageName}*` : ""
+        ].filter(Boolean).join("\n");
+      }
+
+      // Story (4 ordered stories + sticker suggestion)
+      return [
+        "📱 خطة 4 ستوريز متتالية:",
+        "",
+        `1️⃣ ستوري 1 (التشويق):`,
+        `صورة واضحة لـ ${nameDisplay} مع نص كبير: "${hook}"`,
+        "",
+        `2️⃣ ستوري 2 (التفاصيل):`,
+        `فيديو قريب للقطعة${data.feature ? ` — ركزي على: ${data.feature}` : ""}${data.colors ? ` | الألوان: ${data.colors}` : ""}`,
+        "",
+        `3️⃣ ستوري 3 (السعر والضمان):`,
+        `${priceLine || "اكتبي السعر بوضوح"}${data.sizes ? ` | المقاسات: ${data.sizes}` : ""}${data.trust.length ? ` | ${data.trust[0]}` : ""}`,
+        "",
+        `4️⃣ ستوري 4 (الحجز السريع):`,
+        `اكتبي: "${data.ctaText}"${data.whatsapp ? ` مع رقم الواتساب ${data.whatsapp}` : " مع ستيكر ابعتي رسالة"}`,
+        "",
+        "🎯 اقتراح ستيكر تفاعلي:",
+        `حطي ستيكر تصويت (Poll): "أكتر لون عجبك إيه؟ 😍 / تحفة 🔥"`
+      ].join("\n");
+    }
+
+    function updateDiscountUI() {
+      const data = getFormData();
+      const banner = $("discountBanner");
+      if (data.discountPercent > 0) {
+        $("discountText").textContent = `خصم ${data.discountPercent}% (توفير ${data.oldPrice - data.price} ج.م)`;
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function refreshAll() {
+      updateDiscountUI();
+      $("postOutput").value = generatePostText();
+      $("variationLabel").textContent = `صياغة #${state.variation + 1}`;
+      drawPromoCard();
+    }
+
+    // Canvas Drawing
+    function wrapArabicText(ctx, text, maxWidth) {
+      if (!text) return [];
+      const words = text.split(/\s+/);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function drawPromoCard() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const canvas = $("promoCanvas");
+      const ctx = canvas.getContext("2d");
+      const data = getFormData();
+      const pal = PALETTES[state.palette] || PALETTES.rose;
+      const catEmoji = CATEGORY_META[data.category]?.emoji || "👗";
+
+      const width = 1080;
+      const height = state.ratio === "9:16" ? 1920 : state.ratio === "1:1" ? 1080 : 1350;
+      canvas.width = width;
+      canvas.height = height;
+      $("cardDimBadge").textContent = `${width} × ${height}`;
+
+      // Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, pal.bgTop);
+      grad.addColorStop(1, pal.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Decorative soft circles
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = pal.primary;
+      ctx.beginPath();
+      ctx.arc(width - 90, 120, 260, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(110, height - 140, 300, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Main Inner Card Frame
+      const pad = 64;
+      const cardX = pad;
+      const cardY = pad;
+      const cardW = width - pad * 2;
+      const cardH = height - pad * 2;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.12)";
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 14;
+      ctx.fillStyle = pal.cardBg;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 48);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = pal.primary;
+      ctx.lineWidth = 4;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 48);
+      ctx.stroke();
+
+      ctx.direction = "rtl";
+      ctx.textAlign = "center";
+
+      let cursorY = cardY + (state.ratio === "9:16" ? 130 : state.ratio === "1:1" ? 80 : 100);
+
+      // Top Goal Pill
+      const goalText = `✨ ${data.goal} ✨`;
+      ctx.font = "800 32px 'Tajawal', sans-serif";
+      const pillW = Math.min(cardW - 120, ctx.measureText(goalText).width + 90);
+      const pillH = 66;
+      ctx.fillStyle = pal.pillBg;
+      roundRect(ctx, (width - pillW) / 2, cursorY, pillW, pillH, 33);
+      ctx.fill();
+
+      ctx.fillStyle = pal.primary;
+      ctx.fillText(goalText, width / 2, cursorY + 44);
+      cursorY += pillH + (state.ratio === "1:1" ? 42 : 56);
+
+      // Page Name + Category Emoji
+      const brandLine = data.pageName ? `${catEmoji} ${data.pageName}` : `${catEmoji} ${data.category}`;
+      ctx.font = "700 36px 'Tajawal', sans-serif";
+      ctx.fillStyle = pal.muted;
+      ctx.fillText(brandLine, width / 2, cursorY);
+      cursorY += state.ratio === "1:1" ? 64 : 84;
+
+      // Big Hook Headline (Lalezar)
+      const headline = data.productName || getCurrentHook(data);
+      const maxTextW = cardW - 120;
+      const headFontSize = state.ratio === "1:1" ? 68 : 78;
+      ctx.font = `400 ${headFontSize}px 'Lalezar', cursive`;
+      ctx.fillStyle = pal.text;
+      const headLines = wrapArabicText(ctx, headline, maxTextW).slice(0, 3);
+      for (const line of headLines) {
+        ctx.fillText(line, width / 2, cursorY);
+        cursorY += headFontSize + 14;
+      }
+
+      // Sub-hook if productName was used as main headline
+      if (data.productName) {
+        const subHook = getCurrentHook(data);
+        ctx.font = "700 34px 'Tajawal', sans-serif";
+        ctx.fillStyle = pal.primary;
+        const subLines = wrapArabicText(ctx, subHook, maxTextW).slice(0, 2);
+        cursorY += 8;
+        for (const line of subLines) {
+          ctx.fillText(line, width / 2, cursorY);
+          cursorY += 46;
+        }
+      }
+
+      // Feature / Sizes / Colors
+      const detailItems = [];
+      if (data.feature) detailItems.push(data.feature);
+      if (data.sizes) detailItems.push(`المقاسات: ${data.sizes}`);
+      if (data.colors) detailItems.push(`الألوان: ${data.colors}`);
+
+      if (detailItems.length > 0) {
+        cursorY += 18;
+        ctx.font = "700 32px 'Tajawal', sans-serif";
+        ctx.fillStyle = pal.muted;
+        const detailText = detailItems.join("  •  ");
+        const detailLines = wrapArabicText(ctx, detailText, maxTextW).slice(0, 3);
+        for (const line of detailLines) {
+          ctx.fillText(line, width / 2, cursorY);
+          cursorY += 44;
+        }
+      }
+
+      // Price & Discount Section
+      const bottomBarH = 148;
+      const bottomBarY = cardY + cardH - bottomBarH - 44;
+      const availableMidY = (cursorY + bottomBarY) / 2;
+
+      if (data.price) {
+        let priceBlockY = availableMidY - (data.discountPercent > 0 ? 35 : 10);
+
+        if (data.discountPercent > 0) {
+          const discBadge = `🔥 خصم ${data.discountPercent}% 🔥`;
+          ctx.font = "800 32px 'Tajawal', sans-serif";
+          const dW = ctx.measureText(discBadge).width + 68;
+          ctx.fillStyle = "#D32F2F";
+          roundRect(ctx, (width - dW) / 2, priceBlockY - 52, dW, 56, 28);
+          ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(discBadge, width / 2, priceBlockY - 14);
+          priceBlockY += 54;
+        }
+
+        // Main Price
+        const mainPriceStr = `${data.price} ج.م`;
+        ctx.font = "400 88px 'Lalezar', cursive";
+        ctx.fillStyle = pal.primary;
+        ctx.fillText(mainPriceStr, width / 2, priceBlockY + 26);
+
+        // Old Price with strikethrough
+        if (data.oldPrice) {
+          const oldStr = `بدل ${data.oldPrice} ج.م`;
+          ctx.font = "700 36px 'Tajawal', sans-serif";
+          ctx.fillStyle = pal.muted;
+          const oldY = priceBlockY + 74;
+          ctx.fillText(oldStr, width / 2, oldY);
+          const oldW = ctx.measureText(oldStr).width;
+          ctx.strokeStyle = "#D32F2F";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(width / 2 - oldW / 2 - 8, oldY - 11);
+          ctx.lineTo(width / 2 + oldW / 2 + 8, oldY - 11);
+          ctx.stroke();
+        }
+      } else if (data.trust.length > 0) {
+        ctx.font = "700 32px 'Tajawal', sans-serif";
+        ctx.fillStyle = pal.primary;
+        ctx.fillText(data.trust.slice(0, 2).map(t => `✔️ ${t}`).join("   "), width / 2, availableMidY);
+      }
+
+      // Bottom CTA Bar
+      const ctaX = cardX + 44;
+      const ctaW = cardW - 88;
+      ctx.fillStyle = pal.ctaBg;
+      roundRect(ctx, ctaX, bottomBarY, ctaW, bottomBarH, 32);
+      ctx.fill();
+
+      ctx.fillStyle = pal.ctaText;
+      if (data.whatsapp) {
+        ctx.font = "400 44px 'Lalezar', cursive";
+        ctx.fillText(data.ctaText, width / 2, bottomBarY + 62);
+        ctx.font = "800 34px 'Tajawal', sans-serif";
+        ctx.fillText(`📲 واتساب: ${data.whatsapp}`, width / 2, bottomBarY + 114);
+      } else {
+        ctx.font = "400 50px 'Lalezar', cursive";
+        ctx.fillText(data.ctaText, width / 2, bottomBarY + 90);
+      }
+    }
+
+    // Copy helper for iOS & Android
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // Saved Posts CRUD
+    function getSavedPosts() {
+      try {
+        return JSON.parse(localStorage.getItem("bps_saved_posts") || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function renderSavedPosts() {
+      const list = getSavedPosts();
+      $("savedCountBadge").textContent = `${list.length} محفوظ`;
+      const container = $("savedList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-msg">مفيش بوستات محفوظة لسه. اضغطي «حفظ البوست» عشان ترجعيله في أي وقت 💕</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="saved-item">
+          <div class="saved-meta">
+            <span>${item.title} (${item.platform})</span>
+            <span>${item.date}</span>
+          </div>
+          <div class="saved-preview">${item.text.replace(/</g, "&lt;")}</div>
+          <div class="saved-btns">
+            <button type="button" data-copy-idx="${idx}">📋 نسخ</button>
+            <button type="button" class="del" data-del-idx="${idx}">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-copy-idx]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const item = getSavedPosts()[Number(btn.dataset.copyIdx)];
+          if (item && await copyTextSafe(item.text)) {
+            showToast("✅ تم نسخ البوست المحفوظ");
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-del-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const items = getSavedPosts();
+          items.splice(Number(btn.dataset.delIdx), 1);
+          localStorage.setItem("bps_saved_posts", JSON.stringify(items));
+          renderSavedPosts();
+          showToast("🗑️ تم حذف البوست");
+        });
+      });
+    }
+
+    // AI Writing Button
+    async function handleAiWrite() {
+      const btn = $("aiWriteBtn");
+      const data = getFormData();
+      const proxyUrl = localStorage.getItem("bps_proxy_url") || "";
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳ جاري كتابة صياغة جذابة...</span>`;
+
+      try {
+        if (proxyUrl) {
+          const res = await fetch(proxyUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...data,
+              platform: state.platform
+            })
+          });
+          if (!res.ok) throw new Error("Proxy error");
+          const json = await res.json();
+          if (json.hook) state.customHook = String(json.hook).trim();
+          if (json.post) $("postOutput").value = String(json.post).trim();
+          await drawPromoCard();
+          showToast("✨ تم توليد البوست وعنوان الكارت بالذكاء الاصطناعي");
+        } else {
+          // Built-in smart Egyptian variation synthesis when proxy is not yet linked
+          await new Promise(r => setTimeout(r, 420));
+          state.variation += 1;
+          state.customHook = "";
+          refreshAll();
+          showToast("✨ تم توليد صياغة بيعية جديدة (تقدري تربطي Proxy من ⚙️)");
+        }
+      } catch (_) {
+        state.variation += 1;
+        state.customHook = "";
+        refreshAll();
+        showToast("⚠️ تعذر الاتصال بالـ Proxy، تم استخدام الصياغة الجاهزة");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨ اكتبي بالذكاء الاصطناعي</span>`;
+      }
+    }
+
+    // Event Listeners
+    $("categoryChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      document.querySelectorAll("#categoryChips .chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.category = btn.dataset.cat;
+      state.customHook = "";
+
+      if (!state.manualPalette) {
+        const defPal = CATEGORY_META[state.category]?.defaultPalette || "rose";
+        state.palette = defPal;
+        document.querySelectorAll("#paletteChips .swatch-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.palette === defPal);
+        });
+      }
+      refreshAll();
+    });
+
+    $("goalChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-goal]");
+      if (!btn) return;
+      document.querySelectorAll("#goalChips .chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.goal = btn.dataset.goal;
+      state.customHook = "";
+      refreshAll();
+    });
+
+    $("trustChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-trust]");
+      if (!btn) return;
+      btn.classList.toggle("active");
+      const val = btn.dataset.trust;
+      if (state.trust.includes(val)) {
+        state.trust = state.trust.filter(t => t !== val);
+      } else {
+        state.trust.push(val);
+      }
+      refreshAll();
+    });
+
+    $("platformTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-platform]");
+      if (!btn) return;
+      document.querySelectorAll("#platformTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.platform = btn.dataset.platform;
+      $("postOutput").value = generatePostText();
+    });
+
+    $("ratioChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ratio]");
+      if (!btn) return;
+      document.querySelectorAll("#ratioChips .chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.ratio = btn.dataset.ratio;
+      drawPromoCard();
+    });
+
+    $("paletteChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-palette]");
+      if (!btn) return;
+      document.querySelectorAll("#paletteChips .swatch-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.palette = btn.dataset.palette;
+      state.manualPalette = true;
+      drawPromoCard();
+    });
+
+    Object.entries(inputs).forEach(([key, el]) => {
+      el.addEventListener("input", () => {
+        if (key === "pageName") localStorage.setItem("bps_pageName", el.value.trim());
+        if (key === "whatsapp") localStorage.setItem("bps_whatsapp", el.value.trim());
+        refreshAll();
+      });
+    });
+
+    $("aiWriteBtn").addEventListener("click", handleAiWrite);
+
+    $("copyBtn").addEventListener("click", async () => {
+      const ok = await copyTextSafe($("postOutput").value);
+      showToast(ok ? "✅ تم نسخ البوست بنجاح!" : "⚠️ حددي النص وانسخيه يدويًا");
+    });
+
+    $("varyBtn").addEventListener("click", () => {
+      state.variation += 1;
+      state.customHook = "";
+      refreshAll();
+      showToast(`🔄 تم تغيير الصياغة (#${state.variation + 1})`);
+    });
+
+    $("saveBtn").addEventListener("click", () => {
+      const text = $("postOutput").value.trim();
+      if (!text) return;
+      const items = getSavedPosts();
+      items.unshift({
+        title: inputs.productName.value.trim() || state.category,
+        platform: state.platform,
+        date: new Date().toLocaleDateString("ar-EG"),
+        text
+      });
+      localStorage.setItem("bps_saved_posts", JSON.stringify(items.slice(0, 30)));
+      renderSavedPosts();
+      showToast("💾 تم حفظ البوست في قائمتك");
+    });
+
+    $("downloadBtn").addEventListener("click", () => {
+      const canvas = $("promoCanvas");
+      const link = document.createElement("a");
+      const slug = (inputs.productName.value.trim() || "boutique-card").replace(/\s+/g, "-");
+      link.download = `${slug}-${state.ratio.replace(":", "x")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("⬇️ جاري تحميل الكارت بدقة 1080px");
+    });
+
+    // Dark Mode
+    $("themeBtn").addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      $("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("bps_theme", isDark ? "dark" : "light");
+    });
+
+    // Settings Modal
+    $("settingsBtn").addEventListener("click", () => $("settingsModal").classList.add("open"));
+    $("closeModalBtn").addEventListener("click", () => $("settingsModal").classList.remove("open"));
+    $("settingsModal").addEventListener("click", (e) => {
+      if (e.target === $("settingsModal")) $("settingsModal").classList.remove("open");
+    });
+
+    $("saveSettingsBtn").addEventListener("click", () => {
+      const url = $("proxyUrlInput").value.trim();
+      if (url) {
+        localStorage.setItem("bps_proxy_url", url);
+        showToast("✅ تم حفظ رابط الـ AI Proxy");
+      } else {
+        localStorage.removeItem("bps_proxy_url");
+        showToast("✅ تم مسح الرابط واستخدام القوالب المدمجة");
+      }
+      $("settingsModal").classList.remove("open");
+    });
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    $("installBtn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        $("settingsModal").classList.add("open");
+        showToast("📲 شوفي خطوات التثبيت على الآيفون أو الأندرويد");
+      }
+    });
+
+    // Init
+    loadSavedProfile();
+    renderSavedPosts();
+    refreshAll();
+  </script>
+</body>
+</html>
