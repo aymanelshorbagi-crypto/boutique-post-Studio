@@ -1,8 +1,7 @@
-const CACHE_NAME = "boutique-post-studio-v1";
+const CACHE_NAME = "boutique-post-studio-v2";
 const ASSETS_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.json"
+  "/",
+  "/manifest.json"
 ];
 
 self.addEventListener("install", (event) => {
@@ -42,7 +41,7 @@ self.addEventListener("fetch", (event) => {
           }
           return networkResponse;
         })
-        .catch(() => cachedResponse);
+        .catch(() => cachedResponse || (event.request.mode === "navigate" ? caches.match("/") : undefined));
 
       return cachedResponse || fetchPromise;
     })
